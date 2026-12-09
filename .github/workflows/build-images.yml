@@ -11,15 +11,19 @@ jobs:
       - name: convert
         run: |
           set -e
-          if command -v magick >/dev/null; then M=magick; else M=convert; fi
-          mkdir -p img
-          $M assets/hero.jpg   -resize 1600x -strip -quality 82 img/hero-1600.webp
-          $M assets/hero.jpg   -resize 900x  -strip -quality 80 img/hero-900.webp
-          $M assets/grill.jpg  -resize 800x  -strip -quality 80 img/grill-800.webp
-          $M assets/hummus.jpg -resize 800x  -strip -quality 80 img/hummus-800.webp
-          $M assets/meat.jpg   -resize 800x  -strip -quality 80 img/meat-800.webp
-          $M assets/rice.jpg   -resize 800x  -strip -quality 80 img/rice-800.webp
-          $M assets/tea.jpg    -resize 800x  -strip -quality 80 img/tea-800.webp
+          python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image
+          import os
+          os.makedirs("img", exist_ok=True)
+          jobs = [("hero","hero-1600",1600,82),("hero","hero-900",900,80),("grill","grill-800",800,80),("hummus","hummus-800",800,80),("meat","meat-800",800,80),("rice","rice-800",800,80),("tea","tea-800",800,80)]
+          for src, out, w, q in jobs:
+              im = Image.open("assets/%s.jpg" % src).convert("RGB")
+              h = round(im.height * w / im.width)
+              im = im.resize((w, h), Image.LANCZOS)
+              im.save("img/%s.webp" % out, "WEBP", quality=q, method=6)
+              print(out, im.size)
+          PY
           ls -l img
       - name: commit
         run: |
