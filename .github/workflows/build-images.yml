@@ -1,0 +1,30 @@
+name: build-images
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: convert
+        run: |
+          set -e
+          if command -v magick >/dev/null; then M=magick; else M=convert; fi
+          mkdir -p img
+          $M assets/hero.jpg   -resize 1600x -strip -quality 82 img/hero-1600.webp
+          $M assets/hero.jpg   -resize 900x  -strip -quality 80 img/hero-900.webp
+          $M assets/grill.jpg  -resize 800x  -strip -quality 80 img/grill-800.webp
+          $M assets/hummus.jpg -resize 800x  -strip -quality 80 img/hummus-800.webp
+          $M assets/meat.jpg   -resize 800x  -strip -quality 80 img/meat-800.webp
+          $M assets/rice.jpg   -resize 800x  -strip -quality 80 img/rice-800.webp
+          $M assets/tea.jpg    -resize 800x  -strip -quality 80 img/tea-800.webp
+          ls -l img
+      - name: commit
+        run: |
+          git config user.name "assets-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Build optimised images" || echo "nothing to commit"
+          git push
