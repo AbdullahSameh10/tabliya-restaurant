@@ -1,0 +1,7 @@
+# url dest
+https://pd.w.org/2026/10/8656ace02cd2de0d9.43626703-2048x1152.jpg assets/hero.jpg
+https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg2NzI3NDctaW1hZ2Uta3d2eGs4ZjAuanBn.jpg assets/hummus.jpg
+https://pd.w.org/2025/04/762680fd59dd030c4.91811363-2048x1536.jpg assets/grill.jpg
+https://pd.w.org/2026/06/5506a3049c8c21570.34373451-1542x2048.jpg assets/meat.jpg
+https://pd.w.org/2025/10/20868e276317f4ec1.35049474-1542x2048.jpg assets/rice.jpg
+https://pd.w.org/2022/03/73162250907a83fd8.63072792-2048x1355.jpg assets/tea.jpg
